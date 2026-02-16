@@ -24,25 +24,16 @@ class _HistoryScreenState extends State<HistoryScreen> {
     String? startStr = _myBox.get('start_date');
     if (startStr == null) return;
 
-    // --- BAGIAN INI YANG DISAMAKAN DENGAN DASHBOARD ---
-
-    // 1. Ambil data mentah
     DateTime startRaw = DateTime.parse(startStr);
     DateTime now = DateTime.now();
 
-    // 2. "Cuci" Tanggalnya (Reset jam jadi 00:00:00)
-    // Ini kuncinya agar History tidak stuck di hari kemarin
     DateTime startDate = DateTime(startRaw.year, startRaw.month, startRaw.day);
     DateTime today = DateTime(now.year, now.month, now.day);
 
-    // 3. Hitung selisih murni antar tanggal
     int totalDaysDiff = today.difference(startDate).inDays;
-
-    // --------------------------------------------------
 
     Map<String, List<Map<String, dynamic>>> tempGroup = {};
 
-    // Loop dari hari terakhir (hari ini) mundur ke hari pertama
     for (int i = totalDaysDiff; i >= 0; i--) {
       DateTime targetDate = startDate.add(Duration(days: i));
       String key = "${targetDate.year}-${targetDate.month}-${targetDate.day}";
@@ -54,7 +45,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
       Map<String, dynamic> itemData = {
         "date": targetDate,
-        "dayNum": i + 1, // +1 agar mulai dari Hari 1, bukan 0
+        "dayNum": i + 1,
         "cardio": cardio,
         "workout": workout,
       };
